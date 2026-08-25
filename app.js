@@ -66,6 +66,160 @@ const API_BASE = BACKEND_URL
 // ==========================================
 // EMBEDDED DEMO & TELEMETRY DATA ENGINE
 // ==========================================
+
+// ============================================================
+// HOD-RESTRICTED STUDENT PROFESSIONAL PROFILES
+// Contains sensitive professional data: LinkedIn, GitHub, certs
+// Access enforced via role-based authorization in TwinAI
+// ============================================================
+const STUDENT_PROFESSIONAL_PROFILES = {
+  "rahul sharma":    { id: 1, roll: "23V91A7301", full_name: "Rahul Sharma",    linkedin: "https://linkedin.com/in/rahul-sharma-aiml",   github: "https://github.com/rahul-sharma-vce",    email: "rahul.sharma@vaagdevi.edu.in",    certifications: ["AWS Certified Machine Learning Specialist", "TensorFlow Developer Certificate (Google)", "Deep Learning Specialization (Coursera – Andrew Ng)"], projects: ["Autonomous Drone Visual Navigation (YOLOv8 + ROS)", "Multilingual Indian Healthcare Chatbot (Transformers + FastAPI)"], placement: "TCS Digital – 9.0 LPA", cgpa: 8.74, attendance: 88.2, risk_level: "LOW", linkedin_connections: 412, github_repos: 18, github_stars: 94 },
+  "sneha reddy":     { id: 2, roll: "23V91A7302", full_name: "Sneha Reddy",     linkedin: "https://linkedin.com/in/sneha-reddy-aiml",    github: "https://github.com/sneha-reddy-vce",     email: "sneha.reddy@vaagdevi.edu.in",     certifications: ["Google Cloud Professional Data Engineer", "AWS Solutions Architect Associate", "Generative AI with LLMs (Coursera)"], projects: ["Real-Time Language Translation App (Google BERT)", "AI-Driven Crop Disease Detection (ResNet-50)"], placement: "Amazon (SDE-II) – 24 LPA", cgpa: 9.12, attendance: 94.5, risk_level: "LOW", linkedin_connections: 637, github_repos: 24, github_stars: 210 },
+  "vikram aditya":   { id: 3, roll: "23V91A7303", full_name: "Vikram Aditya",   linkedin: "https://linkedin.com/in/vikram-aditya-vce",   github: "https://github.com/vikram-aditya-vce",   email: "vikram.aditya@vaagdevi.edu.in",   certifications: ["Python for Everybody (Coursera)", "Introduction to Machine Learning (Udemy)"], projects: ["Student Attendance Automation System", "Basic CRUD App (Flask)"], placement: "In Training – Mentoring Required", cgpa: 6.42, attendance: 64.0, risk_level: "HIGH",   linkedin_connections: 88,  github_repos: 5,  github_stars: 3  },
+  "ananya rao":      { id: 4, roll: "23V91A7304", full_name: "Ananya Rao",      linkedin: "https://linkedin.com/in/ananya-rao-vce",      github: "https://github.com/ananya-rao-aiml",     email: "ananya.rao@vaagdevi.edu.in",      certifications: ["IBM AI Engineering Professional Certificate", "Data Science Professional Certificate (IBM)"], projects: ["Smart Irrigation System using IoT + ML", "Sentiment Analysis Dashboard (VADER + Twitter API)"], placement: "Eligible – Drive scheduled Oct 2026", cgpa: 8.35, attendance: 82.0, risk_level: "LOW",    linkedin_connections: 321, github_repos: 11, github_stars: 47 },
+  "karthik varma":   { id: 5, roll: "23V91A7305", full_name: "Karthik Varma",   linkedin: "https://linkedin.com/in/karthik-varma-vce",   github: "https://github.com/karthik-varma-aiml",  email: "karthik.varma@vaagdevi.edu.in",   certifications: ["Microsoft Azure AI Fundamentals", "Reinforcement Learning Specialization (Coursera)"], projects: ["AI Chess Engine using MCTS + Neural Networks", "Smart Traffic Signal Control System"], placement: "Eligible – Mock interviews in progress", cgpa: 7.15, attendance: 72.5, risk_level: "MEDIUM", linkedin_connections: 198, github_repos: 9,  github_stars: 22 },
+  "pooja hegde":     { id: 6, roll: "23V91A7306", full_name: "Pooja Hegde",     linkedin: "https://linkedin.com/in/pooja-hegde-aiml",    github: "https://github.com/pooja-hegde-vce",     email: "pooja.hegde@vaagdevi.edu.in",     certifications: ["Infosys Certified Software Engineer", "Computer Vision Nanodegree (Udacity)", "AWS Machine Learning Foundation"], projects: ["Face Recognition Attendance System (FaceNet)", "Medical Image Segmentation using U-Net"], placement: "Infosys (SE) – 6.5 LPA", cgpa: 8.90, attendance: 91.0, risk_level: "LOW",    linkedin_connections: 484, github_repos: 16, github_stars: 73 },
+  "sai charan teja": { id: 7, roll: "23V91A7307", full_name: "Sai Charan Teja", linkedin: "https://linkedin.com/in/sai-charan-teja-vce", github: "https://github.com/sai-charan-teja",     email: "saicharan.teja@vaagdevi.edu.in",  certifications: ["Microsoft Certified: Azure AI Engineer Associate", "TensorFlow Developer Certificate (Google)", "Meta AR Developer Certificate", "LLM Engineering with LangChain (DeepLearning.AI)"], projects: ["End-to-End MLOps Pipeline (Azure ML + Docker + GitHub Actions)", "Multimodal AI Code Review System (GPT-4 + Vision)", "Open-Source Contribution: HuggingFace Transformers"], placement: "Microsoft (SWE-II) – 32 LPA", cgpa: 9.25, attendance: 96.0, risk_level: "LOW",    linkedin_connections: 1204, github_repos: 41, github_stars: 892 },
+  "divya bhavani":   { id: 8, roll: "23V91A7308", full_name: "Divya Bhavani",   linkedin: "https://linkedin.com/in/divya-bhavani-vce",   github: "https://github.com/divya-bhavani-vce",   email: "divya.bhavani@vaagdevi.edu.in",   certifications: ["Microsoft Azure Fundamentals (AZ-900)"], projects: ["Portfolio Website", "Basic Data Analysis (Pandas)"], placement: "Mentoring Required – Attendance Critical", cgpa: 6.20, attendance: 61.5, risk_level: "HIGH",   linkedin_connections: 54,  github_repos: 3,  github_stars: 1  },
+  "manoj kumar":     { id: 9, roll: "23V91A7309", full_name: "Manoj Kumar",     linkedin: "https://linkedin.com/in/manoj-kumar-aiml",    github: "https://github.com/manoj-kumar-vce",     email: "manoj.kumar@vaagdevi.edu.in",     certifications: ["Oracle Certified Associate – Java SE", "Data Analytics with Python (NPTEL)"], projects: ["College ERP Module (Spring Boot + React)", "AI Chatbot for College FAQ"], placement: "Eligible – Appearing in campus drives", cgpa: 7.45, attendance: 76.0, risk_level: "MEDIUM", linkedin_connections: 267, github_repos: 12, github_stars: 31 },
+  "keerthi suresh":  { id: 10, roll: "23V91A7310", full_name: "Keerthi Suresh",  linkedin: "https://linkedin.com/in/keerthi-suresh-vce",  github: "https://github.com/keerthi-suresh-aiml", email: "keerthi.suresh@vaagdevi.edu.in",  certifications: ["Cognizant Certified AI Practitioner", "Natural Language Processing Specialization (Coursera)", "Google Data Analytics Professional Certificate"], projects: ["Generative AI Resume Analyzer (LLaMA + Streamlit)", "E-Learning Platform with Adaptive Quiz Engine"], placement: "Cognizant (GenAI Track) – 8.5 LPA", cgpa: 8.60, attendance: 89.0, risk_level: "LOW",    linkedin_connections: 519, github_repos: 21, github_stars: 128 }
+};
+
+// Aliases for roll number lookup
+const STUDENT_ROLL_INDEX = Object.fromEntries(
+  Object.values(STUDENT_PROFESSIONAL_PROFILES).map(s => [s.roll.toLowerCase(), s])
+);
+
+// ============================================================
+// HOD QUERY ENGINE — Authorization-enforced NLP dispatcher
+// ============================================================
+function hodQueryEngine(query) {
+  // 1. AUTHORIZATION CHECK — must be called only for HOD
+  if (!state.user || state.user.role !== 'HOD') {
+    return {
+      authorized: false,
+      response: "⛔ **Access Denied.**\n\nThis query requires **HOD-level authorization**.\n\nYou are logged in as **" + (state.user ? state.user.role : 'Unknown') + "**. Only the **Head of Department (HOD)** can retrieve confidential student professional data such as LinkedIn profiles, GitHub accounts, and uploaded certifications.\n\nPlease contact **Dr. Thanveer Jahan (HOD)** to access this information."
+    };
+  }
+
+  const q = query.toLowerCase().trim();
+
+  // 2. Check if this is a student-data query
+  const isStudentQuery = /linkedin|github|certif|profile|placement|project|email|attendance|roll|cgpa|risk|github_star|repos/.test(q);
+  if (!isStudentQuery) return { authorized: true, response: null }; // pass to general handler
+
+  // 3. Resolve student identity from query
+  let student = null;
+
+  // Try roll number match first (e.g. 22A61A6701 or 23V91A7301)
+  const rollMatch = q.match(/(\d{2}[a-z]\d{2}[a-z]\d{4}|\d{2}v\d{2}[a-z]\d{4})/i);
+  if (rollMatch) {
+    const roll = rollMatch[1].toUpperCase();
+    student = STUDENT_ROLL_INDEX[roll.toLowerCase()];
+    if (!student) {
+      return {
+        authorized: true,
+        response: "⚠️ **Student Not Found**\n\nNo student with roll number **" + roll + "** was found in the CSE (AI & ML) department database.\n\nAvailable roll numbers: 23V91A7301 – 23V91A7310\n\n*Contact the Academic Office if this is a new admission.*"
+      };
+    }
+  }
+
+  // Try name match if no roll found
+  if (!student) {
+    for (const [key, val] of Object.entries(STUDENT_PROFESSIONAL_PROFILES)) {
+      // check full name or partial name
+      const nameParts = key.split(' ');
+      if (nameParts.some(part => q.includes(part) && part.length > 3)) {
+        student = val;
+        break;
+      }
+    }
+  }
+
+  if (!student) {
+    return { authorized: true, response: null }; // pass to general handler
+  }
+
+  // 4. Determine what field is being asked
+  const s = student;
+  const riskColor = s.risk_level === 'HIGH' ? '🔴' : s.risk_level === 'MEDIUM' ? '🟡' : '🟢';
+
+  // LinkedIn
+  if (/linkedin/.test(q)) {
+    return {
+      authorized: true,
+      response: "🔐 **HOD Access — LinkedIn Profile**\n\n**Student:** " + s.full_name + " (Roll: " + s.roll + ")\n**LinkedIn URL:** [" + s.linkedin + "](" + s.linkedin + ")\n**Connections:** " + s.linkedin_connections + " connections\n\n*Confidential — accessible only to HOD per department policy.*"
+    };
+  }
+
+  // GitHub
+  if (/github/.test(q)) {
+    return {
+      authorized: true,
+      response: "🔐 **HOD Access — GitHub Profile**\n\n**Student:** " + s.full_name + " (Roll: " + s.roll + ")\n**GitHub URL:** [" + s.github + "](" + s.github + ")\n**Repositories:** " + s.github_repos + " public repos | ⭐ " + s.github_stars + " total stars\n\n*Confidential — accessible only to HOD per department policy.*"
+    };
+  }
+
+  // Certifications
+  if (/certif/.test(q)) {
+    const certList = s.certifications.map((c, i) => (i+1) + ". " + c).join("\n");
+    return {
+      authorized: true,
+      response: "🔐 **HOD Access — Uploaded Certifications**\n\n**Student:** " + s.full_name + " (Roll: " + s.roll + ")\n**Total Certifications:** " + s.certifications.length + "\n\n" + certList + "\n\n*Verified and uploaded to the Academic Portal. Confidential — HOD view only.*"
+    };
+  }
+
+  // Projects
+  if (/project/.test(q)) {
+    const projList = s.projects.map((p, i) => (i+1) + ". " + p).join("\n");
+    return {
+      authorized: true,
+      response: "🔐 **HOD Access — Projects**\n\n**Student:** " + s.full_name + "\n\n" + projList
+    };
+  }
+
+  // Full professional profile
+  if (/profile|show|detail|full|all|professional/.test(q)) {
+    const certList = s.certifications.map((c, i) => (i+1) + ". " + c).join("\n");
+    const projList = s.projects.map((p, i) => (i+1) + ". " + p).join("\n");
+    return {
+      authorized: true,
+      response: "🔐 **HOD Access — Full Professional Profile**\n\n" +
+        "**" + s.full_name + "** | Roll: " + s.roll + " | " + riskColor + " " + s.risk_level + " Risk\n" +
+        "**Email:** " + s.email + "\n" +
+        "**CGPA:** " + s.cgpa + " | **Attendance:** " + s.attendance + "%" + "\n" +
+        "**Placement:** " + s.placement + "\n\n" +
+        "**LinkedIn:** " + s.linkedin + "\n" +
+        "**GitHub:** " + s.github + " (" + s.github_repos + " repos, ⭐ " + s.github_stars + " stars)\n\n" +
+        "**Certifications (" + s.certifications.length + "):**\n" + certList + "\n\n" +
+        "**Projects:**\n" + projList + "\n\n" +
+        "*This is a privileged HOD-level report. Do not share externally.*"
+    };
+  }
+
+  // Attendance / CGPA / Risk
+  if (/attend|cgpa|gpa|score|risk/.test(q)) {
+    return {
+      authorized: true,
+      response: "📊 **Student Academic Status**\n\n**" + s.full_name + "** (Roll: " + s.roll + ")\n- **CGPA:** " + s.cgpa + "\n- **Attendance:** " + s.attendance + "%\n- **Risk Level:** " + riskColor + " " + s.risk_level + "\n- **Placement:** " + s.placement
+    };
+  }
+
+  // Email
+  if (/email|contact/.test(q)) {
+    return {
+      authorized: true,
+      response: "🔐 **HOD Access — Student Email**\n\n**" + s.full_name + "** (Roll: " + s.roll + ")\n**Official Email:** " + s.email + "\n\n*Confidential — HOD view only.*"
+    };
+  }
+
+  // Default: show brief summary
+  return {
+    authorized: true,
+    response: "📋 **Student Found: " + s.full_name + "** (Roll: " + s.roll + ")\n\nWhat would you like to know?\n- Type **linkedin** for LinkedIn profile\n- Type **github** for GitHub profile\n- Type **certifications** for uploaded certifications\n- Type **profile** for full professional profile\n- Type **attendance/cgpa** for academic metrics"
+  };
+}
+
 function getMockData(endpoint, options = {}) {
   if (endpoint.startsWith('/dashboard')) {
     return {
@@ -1490,12 +1644,12 @@ function renderTwinAI() {
   const isHOD = state.user.role === 'HOD';
 
   const suggestedPrompts = isHOD ? [
-    "What is Rahul Kumar's LinkedIn URL?",
-    "Show Rahul Kumar's professional profile",
+    "What is Rahul Sharma's LinkedIn URL?",
+    "Give me the GitHub profile of roll number 23V91A7307",
+    "What certifications has Sneha Reddy uploaded?",
+    "Show Sai Charan Teja's professional profile",
     "Which students are at high risk?",
-    "Which labs need attention?",
-    "What are the biggest problems in my department?",
-    "What should we do?"
+    "What is Vikram Aditya's attendance and risk level?"
   ] : [
     "What is our department health score?",
     "Which labs need attention?",
@@ -1526,7 +1680,8 @@ function renderTwinAI() {
       <!-- Messages Container -->
       <div id="chatMessages" class="card" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 1rem; padding: 1.25rem;">
         <div class="chat-bubble-ai">
-          👋 Hello <b>${state.user.full_name}</b>! I am <b>TwinAI</b>, the digital intelligence assistant for the CSE (AI & ML) Department at Vaagdevi College of Engineering. Ask me anything about department health, high-risk students, labs, faculty workload, or predictions!
+          👋 Hello <b>${state.user.full_name}</b>! I am <b>TwinAI</b>, the digital intelligence assistant for the CSE (AI & ML) Department.
+          ${state.user.role === 'HOD' ? '<div style="margin-top:0.75rem; padding: 0.6rem 1rem; background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(99,102,241,0.2)); border: 1px solid rgba(59,130,246,0.4); border-radius: 8px; font-size: 0.82rem;"><span style=\"color: #60a5fa; font-weight: 700;\">🔐 HOD Privileged Access Active</span> — You can query confidential student data: LinkedIn profiles, GitHub accounts, uploaded certifications, and full professional profiles. Authorization is enforced for all restricted queries.</div>' : '<div style=\"margin-top:0.75rem; padding: 0.5rem 0.75rem; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 6px; font-size: 0.8rem; color: #fca5a5;\">⚠️ Restricted queries (student LinkedIn, GitHub, certifications) require HOD authorization.</div>'}
         </div>
 
         ${state.chatHistory.map(m => `
@@ -1559,6 +1714,26 @@ async function sendChatMessage(msg) {
   renderApp();
 
   try {
+    // 1. HOD Authorization Engine — check first before API call
+    const hodResult = hodQueryEngine(msg);
+    if (!hodResult.authorized) {
+      // Non-HOD attempted restricted query
+      state.chatHistory.push({ role: 'assistant', content: hodResult.response });
+      state.chatLoading = false;
+      renderApp();
+      setTimeout(() => { const el = document.getElementById('chatMessages'); if (el) el.scrollTop = el.scrollHeight; }, 100);
+      return;
+    }
+    if (hodResult.authorized && hodResult.response) {
+      // HOD got a direct professional data response
+      state.chatHistory.push({ role: 'assistant', content: hodResult.response });
+      state.chatLoading = false;
+      renderApp();
+      setTimeout(() => { const el = document.getElementById('chatMessages'); if (el) el.scrollTop = el.scrollHeight; }, 100);
+      return;
+    }
+
+    // 2. General query — go to API / mock handler
     const res = await api('/ai/chat', {
       method: 'POST',
       body: JSON.stringify({ message: msg })
