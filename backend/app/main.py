@@ -45,18 +45,28 @@ def on_startup():
 
 @app.get("/api/status")
 def api_status():
+    from app.mongodb import ping_mongo
     return {
         "platform": "Department Digital Twin",
         "institution": "Vaagdevi College of Engineering",
         "department": "CSE (AI & ML)",
         "status": "Online",
         "version": "1.0.0",
-        "academic_year": "2026–27"
+        "academic_year": "2026–27",
+        "database": {
+            "mongodb_atlas": "Connected" if ping_mongo() else "Offline",
+            "cluster": "departmentdigitaltwin.zud3r1g.mongodb.net",
+            "database_name": settings.MONGODB_DB_NAME
+        }
     }
 
 @app.get("/health")
 def health_check():
-    return {"status": "healthy"}
+    from app.mongodb import ping_mongo
+    return {
+        "status": "healthy",
+        "mongodb": "connected" if ping_mongo() else "disconnected"
+    }
 
 # Mount frontend directory for SPA UI
 frontend_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "frontend"))
