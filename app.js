@@ -220,16 +220,16 @@ function getMockData(endpoint, options = {}) {
     }
 
     return [
-      { id: 1, name: "Rahul Sharma", roll_number: "23V91A7301", year: 3, section: "A", department: "CSE (AI & ML)", cgpa: 8.74, attendance_percentage: 88.2, risk_level: "LOW", placement_status: "Placed (TCS Digital)" },
-      { id: 2, name: "Sneha Reddy", roll_number: "23V91A7302", year: 3, section: "A", department: "CSE (AI & ML)", cgpa: 9.12, attendance_percentage: 94.5, risk_level: "LOW", placement_status: "Placed (Amazon - 24 LPA)" },
-      { id: 3, name: "Vikram Aditya", roll_number: "23V91A7303", year: 3, section: "B", department: "CSE (AI & ML)", cgpa: 6.42, attendance_percentage: 64.0, risk_level: "HIGH", placement_status: "In Training" },
-      { id: 4, name: "Ananya Rao", roll_number: "23V91A7304", year: 3, section: "A", department: "CSE (AI & ML)", cgpa: 8.35, attendance_percentage: 82.0, risk_level: "LOW", placement_status: "Eligible" },
-      { id: 5, name: "Karthik Varma", roll_number: "23V91A7305", year: 3, section: "B", department: "CSE (AI & ML)", cgpa: 7.15, attendance_percentage: 72.5, risk_level: "MEDIUM", placement_status: "Eligible" },
-      { id: 6, name: "Pooja Hegde", roll_number: "23V91A7306", year: 3, section: "A", department: "CSE (AI & ML)", cgpa: 8.90, attendance_percentage: 91.0, risk_level: "LOW", placement_status: "Placed (Infosys SE)" },
-      { id: 7, name: "Sai Charan Teja", roll_number: "23V91A7307", year: 3, section: "A", department: "CSE (AI & ML)", cgpa: 9.25, attendance_percentage: 96.0, risk_level: "LOW", placement_status: "Placed (Microsoft - 32 LPA)" },
-      { id: 8, name: "Divya Bhavani", roll_number: "23V91A7308", year: 3, section: "B", department: "CSE (AI & ML)", cgpa: 6.20, attendance_percentage: 61.5, risk_level: "HIGH", placement_status: "Mentoring Required" },
-      { id: 9, name: "Manoj Kumar", roll_number: "23V91A7309", year: 3, section: "B", department: "CSE (AI & ML)", cgpa: 7.45, attendance_percentage: 76.0, risk_level: "MEDIUM", placement_status: "Eligible" },
-      { id: 10, name: "Keerthi Suresh", roll_number: "23V91A7310", year: 3, section: "A", department: "CSE (AI & ML)", cgpa: 8.60, attendance_percentage: 89.0, risk_level: "LOW", placement_status: "Placed (Cognizant GenAI)" }
+            { id: 1,  name: "Rahul Sharma",    roll_number: "23V91A7301", year: 3, section: "A", department: "CSE (AI & ML)", cgpa: 8.74, attendance_percentage: 88.2, attendance: 88.2, internal_marks: 82, risk_score: 18, risk_level: "LOW",    placement_status: "Placed (TCS Digital)" },
+      { id: 2,  name: "Sneha Reddy",     roll_number: "23V91A7302", year: 3, section: "A", department: "CSE (AI & ML)", cgpa: 9.12, attendance_percentage: 94.5, attendance: 94.5, internal_marks: 88, risk_score: 12, risk_level: "LOW",    placement_status: "Placed (Amazon - 24 LPA)" },
+      { id: 3,  name: "Vikram Aditya",   roll_number: "23V91A7303", year: 3, section: "B", department: "CSE (AI & ML)", cgpa: 6.42, attendance_percentage: 64.0, attendance: 64.0, internal_marks: 54, risk_score: 75, risk_level: "HIGH",   placement_status: "In Training" },
+      { id: 4,  name: "Ananya Rao",      roll_number: "23V91A7304", year: 3, section: "A", department: "CSE (AI & ML)", cgpa: 8.35, attendance_percentage: 82.0, attendance: 82.0, internal_marks: 76, risk_score: 22, risk_level: "LOW",    placement_status: "Eligible" },
+      { id: 5,  name: "Karthik Varma",   roll_number: "23V91A7305", year: 3, section: "B", department: "CSE (AI & ML)", cgpa: 7.15, attendance_percentage: 72.5, attendance: 72.5, internal_marks: 63, risk_score: 48, risk_level: "MEDIUM", placement_status: "Eligible" },
+      { id: 6,  name: "Pooja Hegde",     roll_number: "23V91A7306", year: 3, section: "A", department: "CSE (AI & ML)", cgpa: 8.90, attendance_percentage: 91.0, attendance: 91.0, internal_marks: 85, risk_score: 15, risk_level: "LOW",    placement_status: "Placed (Infosys SE)" },
+      { id: 7,  name: "Sai Charan Teja", roll_number: "23V91A7307", year: 3, section: "A", department: "CSE (AI & ML)", cgpa: 9.25, attendance_percentage: 96.0, attendance: 96.0, internal_marks: 91, risk_score:  8, risk_level: "LOW",    placement_status: "Placed (Microsoft - 32 LPA)" },
+      { id: 8,  name: "Divya Bhavani",   roll_number: "23V91A7308", year: 3, section: "B", department: "CSE (AI & ML)", cgpa: 6.20, attendance_percentage: 61.5, attendance: 61.5, internal_marks: 49, risk_score: 82, risk_level: "HIGH",   placement_status: "Mentoring Required" },
+      { id: 9,  name: "Manoj Kumar",     roll_number: "23V91A7309", year: 3, section: "B", department: "CSE (AI & ML)", cgpa: 7.45, attendance_percentage: 76.0, attendance: 76.0, internal_marks: 68, risk_score: 42, risk_level: "MEDIUM", placement_status: "Eligible" },
+      { id: 10, name: "Keerthi Suresh",  roll_number: "23V91A7310", year: 3, section: "A", department: "CSE (AI & ML)", cgpa: 8.60, attendance_percentage: 89.0, attendance: 89.0, internal_marks: 80, risk_score: 20, risk_level: "LOW",    placement_status: "Placed (Cognizant GenAI)" }
     ];
   }
 
